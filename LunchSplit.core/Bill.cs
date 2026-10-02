@@ -1,24 +1,22 @@
 namespace LunchSplit.core
 {
-	public record Bill(
-		decimal Subtotal,
-		decimal Tax,
-		TipMode TipMode,
-		decimal TipInput)
-	{
-		public decimal GrandTotal
-		{
-			get
-			{
-				decimal tip = TipMode switch
-				{
-					TipMode.Percent => Subtotal * (TipInput / 100m),
-					TipMode.Fixed => TipInput,
-					_ => 0m
-				};
+    public record Bill(
+        decimal Subtotal,
+        decimal Tax,
+        TipMode TipMode,
+        decimal TipInput)
+    {
+        public decimal GrandTotal =>
+            Subtotal + Tax + CalculateTip();
 
-				return Subtotal + Tax + tip;
-			}
-		}
-	}
+        private decimal CalculateTip()
+        {
+            return TipMode switch
+            {
+                TipMode.Percent => Subtotal * (TipInput / 100m),
+                TipMode.Fixed => TipInput,
+                _ => 0m
+            };
+        }
+    }
 }
