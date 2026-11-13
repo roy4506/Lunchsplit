@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+namespace LunchSplit.core.Payments;
 
-namespace LunchSplit.core.Payments
+/// <summary>
+/// Summarizes the outcome of multiple payment attempts.
+/// </summary>
+public record BatchPaymentResult(
+    IReadOnlyList<PaymentResult> Results)
 {
-    internal class BatchPaymentResult
-    {
-    }
+    public int SuccessCount =>
+        Results.Count(result => result.IsSuccess);
+
+    public int FailureCount =>
+        Results.Count(result => !result.IsSuccess);
 }

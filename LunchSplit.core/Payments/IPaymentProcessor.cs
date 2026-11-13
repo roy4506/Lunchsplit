@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+namespace LunchSplit.core.Payments;
 
-namespace LunchSplit.core.Payments
+/// <summary>
+/// Defines the operations supported by a payment processor.
+/// </summary>
+public interface IPaymentProcessor
 {
-    internal class IPaymentProcessor
-    {
-    }
+    Task<PaymentResult> ProcessPaymentAsync(
+        PaymentRequest request);
+
+    Task<PaymentStatus> GetTransactionStatusAsync(
+        string transactionId);
 }

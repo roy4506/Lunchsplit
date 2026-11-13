@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+namespace LunchSplit.core.Payments;
 
-namespace LunchSplit.core.Payments
+/// <summary>
+/// Possible statuses of a payment transaction.
+/// </summary>
+public enum PaymentStatus
 {
-    internal class PaymentStatus
-    {
-    }
+    UNKNOWN,
+    PENDING,
+    APPROVED,
+    COMPLETED,
+    CANCELED,
+    FAILED
 }

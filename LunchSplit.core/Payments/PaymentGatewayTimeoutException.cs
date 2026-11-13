@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+namespace LunchSplit.core.Payments;
 
-namespace LunchSplit.core.Payments
+/// <summary>
+/// Represents a network failure or timeout while processing payment.
+/// </summary>
+public class PaymentGatewayTimeoutException : Exception
 {
-    internal class PaymentGatewayTimeoutException
+    public PaymentGatewayTimeoutException(
+        string message,
+        Exception innerException)
+        : base(message, innerException)
     {
     }
 }

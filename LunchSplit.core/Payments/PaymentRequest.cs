@@ -2,7 +2,7 @@
 namespace LunchSplit.core.Payments;
 
 /// <summary>
-/// Represents a payment request for an attendee.
+/// Contains the information required for a payment.
 /// </summary>
 public record PaymentRequest(
     decimal Amount,

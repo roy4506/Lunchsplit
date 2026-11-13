@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+namespace LunchSplit.core.Payments;
 
-namespace LunchSplit.core.Payments
-{
-    internal class PaymentResults
-    {
-    }
-}
+/// <summary>
+/// Represents the result returned by a payment processor.
+/// </summary>
+public record PaymentResult(
+    bool IsSuccess,
+    string? TransactionId = null,
+    string? ErrorCode = null,
+    int? HttpStatusCode = null,
+    string? GatewayErrorCode = null
+);
