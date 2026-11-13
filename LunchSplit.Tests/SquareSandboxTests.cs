@@ -40,7 +40,7 @@ public class SquareSandboxTests
     private static PaymentRequest CreateRequest(
         decimal amount,
         string nonce = "cnon:card-nonce-ok",
-        string currency = "USD")
+        string currency = "CAD")
     {
         return new PaymentRequest(
             amount,
@@ -56,9 +56,19 @@ public class SquareSandboxTests
         var result = await service.ProcessPaymentAsync(
             CreateRequest(10.00m));
 
-        Assert.IsTrue(result.IsSuccess);
+
+        Assert.IsTrue(
+            result.IsSuccess,
+            $"Payment failed. ErrorCode: {result.ErrorCode}, " +
+            $"HTTP Status: {result.HttpStatusCode}, " +
+            $"Gateway Error: {result.GatewayErrorCode}"
+        );
+
         Assert.IsFalse(
-            string.IsNullOrWhiteSpace(result.TransactionId));
+            string.IsNullOrWhiteSpace(result.TransactionId)
+        );
+
+      
     }
 
     // M3-02: Square declines a test card
