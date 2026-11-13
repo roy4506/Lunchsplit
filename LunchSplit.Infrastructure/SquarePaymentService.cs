@@ -156,11 +156,14 @@ public class SquarePaymentService : IPaymentProcessor, IDisposable
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(transactionId);
 
-            var response = await client.Payments.GetAsync(
-        new Square.Payments.GetPaymentRequest
-        {
-            PaymentId = transactionId
-        });
+
+        var response = await client.Payments.GetAsync(
+            new Square.Payments.GetPaymentsRequest
+            {
+                PaymentId = transactionId
+            });
+
+
 
         string? status = response.Payment?.Status?.ToString();
 
